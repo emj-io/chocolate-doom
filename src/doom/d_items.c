@@ -119,6 +119,20 @@ weaponinfo_t	weaponinfo[NUMWEAPONS] =
     },	
 };
 
+// Weapon names for external tools (MCP, etc.)
+// Maps weapontype_t enum values to their string representations
+const char* weapon_names[NUMWEAPONS] = {
+    [wp_fist] = "wp_fist",
+    [wp_pistol] = "wp_pistol", 
+    [wp_shotgun] = "wp_shotgun",
+    [wp_chaingun] = "wp_chaingun",
+    [wp_missile] = "wp_missile",
+    [wp_plasma] = "wp_plasma",
+    [wp_bfg] = "wp_bfg",
+    [wp_chainsaw] = "wp_chainsaw",
+    [wp_supershotgun] = "wp_supershotgun"
+};
+
 
 
 
