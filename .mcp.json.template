@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "doom-mcp": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "/path/to/chocolate-doom/mcp-server/dist/index.js"
+      ],
+      "env": {}
+    }
+  }
+}

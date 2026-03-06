@@ -65,3 +65,18 @@ GTAGS
 # clangd settings
 /.cache/clangd
 compile_commands.json
+
+# WAD files (game data - not redistributable)
+*.WAD
+*.wad
+
+# MCP local config (use .mcp.json.template as a starting point)
+.mcp.json
+
+# MCP build artifacts and test binaries
+/doom-mcp
+/test_mcp
+/test_mcp.c
+
+# Local Claude Code project config
+/.claude/
