@@ -74,6 +74,16 @@ if(FluidSynth_FOUND AND ENABLE_SDL2_MIXER)
     set(HAVE_FLUIDSYNTH TRUE)
 endif()
 
+# Check for cJSON.
+find_package(cjson QUIET)
+if(NOT cjson_FOUND)
+    find_library(CJSON_LIBRARY NAMES cjson)
+    find_path(CJSON_INCLUDE_DIR NAMES cjson/cjson.h)
+    if(CJSON_LIBRARY AND CJSON_INCLUDE_DIR)
+        set(cjson_FOUND TRUE)
+    endif()
+endif()
+
 find_package(m)
 
 include(CheckSymbolExists)

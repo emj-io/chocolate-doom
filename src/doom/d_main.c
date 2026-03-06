@@ -74,6 +74,7 @@
 #include "statdump.h"
 
 #include "d_main.h"
+#include "doom_mcp_bridge.h"
 
 #include "doom_icon.c"
 
@@ -491,6 +492,7 @@ void D_DoomLoop (void)
     while (1)
     {
         D_RunFrame();
+        MCP_Update();
     }
 }
 
@@ -1773,6 +1775,9 @@ void D_DoomMain (void)
 
     printf ("NET_Init: Init network subsystem.\n");
     NET_Init ();
+
+    // Initialize MCP server if requested
+    MCP_Init();
 
     // Initial netgame startup. Connect to server etc.
     D_ConnectNetGame();

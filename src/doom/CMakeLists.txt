@@ -16,6 +16,7 @@ add_library(doom STATIC
             d_net.c
                             doomdata.h
             doomdef.c       doomdef.h
+            doom_mcp_bridge.c doom_mcp_bridge.h
             doomstat.c      doomstat.h
                             d_player.h
             dstrings.c      dstrings.h
@@ -69,6 +70,10 @@ add_library(doom STATIC
 
 target_include_directories(doom PRIVATE "../" "${CMAKE_CURRENT_BINARY_DIR}/../../")
 
+if(cjson_FOUND)
+    target_include_directories(doom PRIVATE ${CJSON_INCLUDE_DIR})
+endif()
+
 if (DEFINED EMSCRIPTEN)
     set(SDL_FLAGS "-s USE_SDL=2")
     if(ENABLE_SDL2_MIXER)
@@ -86,6 +91,10 @@ else()
         list(APPEND SDL_LINK_LIBS SDL2_net::SDL2_net)
     endif()
 endif()
-target_link_libraries(doom ${SDL_LINK_LIBS})
+if(cjson_FOUND)
+    target_link_libraries(doom ${SDL_LINK_LIBS} ${CJSON_LIBRARY})
+else()
+    target_link_libraries(doom ${SDL_LINK_LIBS})
+endif()
 set_target_properties(doom PROPERTIES COMPILE_FLAGS "${SDL_FLAGS}")
 set_target_properties(doom PROPERTIES LINK_FLAGS "${SDL_FLAGS}")
